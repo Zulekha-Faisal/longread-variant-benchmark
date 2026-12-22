@@ -1,0 +1,14 @@
+tool	version	used_for
+minimap2	2.31	alignment to hg38
+vg	1.76.1	Giraffe alignment, autoindex, pack, call
+samtools	1.24	BAM handling, FASTQ extraction
+seqtk	1.5-r133	subsampling and base counting
+mosdepth	0.3.14	coverage
+DeepVariant	1.6.1	small variant calling (Singularity image)
+Sawfish	2.2.1	SV calling, HiFi
+Sniffles2	2.8.1	SV calling, ONT
+hifiasm	0.25.0	de novo assembly
+dipcall	0.3	assembly-based variant calling
+bcftools	1.17	VCF splitting, normalisation, sorting
+hap.py	0.3.15	small variant benchmarking
+Truvari	5.5.0	SV benchmarking
