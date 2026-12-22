@@ -1,0 +1,48 @@
+# Local configuration (contains your own paths)
+config/config.sh
+
+# Data and outputs: never commit these
+data/
+work/
+*.bam
+*.bai
+*.csi
+*.cram
+*.crai
+*.sam
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.fasta
+*.fa
+*.fa.gz
+*.fna
+*.fna.gz
+*.fai
+*.gfa
+*.gam
+*.gbz
+*.dist
+*.min
+*.zipcodes
+*.pack
+*.vcf
+*.vcf.gz
+*.bcf
+*.tbi
+*.bed
+*.bed.gz
+*.bw
+*.bedgraph
+*.sif
+*.mak
+
+# Logs
+logs/*
+!logs/.gitkeep
+*.log
+
+# OS / editor clutter
+.DS_Store
+*.swp
