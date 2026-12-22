@@ -16,7 +16,7 @@
 # Usage:   bash slurm/submit_pipeline.sh
 # =============================================================================
 source "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/../scripts/lib/common.sh"
-cd "${REPO_DIR}"
+cd "${REPO_DIR}" || die "Cannot cd to ${REPO_DIR}"
 mkdir -p logs
 [[ "${DRY_RUN:-0}" == 1 ]] || require_cmd sbatch
 

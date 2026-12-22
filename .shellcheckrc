@@ -1,0 +1,2 @@
+# The config files and scripts/lib/common.sh only define variables that other scripts use.
+disable=SC2034

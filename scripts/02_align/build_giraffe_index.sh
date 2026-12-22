@@ -14,7 +14,7 @@ require_cmd vg
 require_file "${GRAPH_PREFIX}.gbz"
 export OMP_NUM_THREADS="${THREADS}"
 
-cd "${GRAPH_DIR}"
+cd "${GRAPH_DIR}" || die "Cannot cd to ${GRAPH_DIR}"
 vg autoindex --workflow lr-giraffe \
   --prefix "${GRAPH_BASENAME}" \
   --gbz "${GRAPH_BASENAME}.gbz" \

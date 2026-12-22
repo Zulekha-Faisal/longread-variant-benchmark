@@ -8,12 +8,14 @@
 # =============================================================================
 set -Eeuo pipefail
 
+
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CONFIG_FILE="${LRVB_CONFIG:-${REPO_DIR}/config/config.sh}"
 
 log() { echo "[$(date '+%F %T')] $*" >&2; }
 die() { echo "[$(date '+%F %T')] ERROR: $*" >&2; exit 1; }
-trap 'echo "[$(date "+%F %T")] ERROR: \"${BASH_COMMAND}\" failed with exit code $? (line ${LINENO} of $(basename "$0"))" >&2' ERR
+# shellcheck disable=SC2154  # _rc is set inside the trap itself
+trap '_rc=$?; echo "[$(date "+%F %T")] ERROR: command or pipeline \"${BASH_COMMAND}\" failed with exit code ${_rc} (line ${LINENO} of $(basename "$0"))" >&2' ERR
 
 [[ -f "${CONFIG_FILE}" ]] || die "Config file not found: ${CONFIG_FILE}. Run: cp config/config.example.sh config/config.sh and edit it."
 # shellcheck source=/dev/null
