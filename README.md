@@ -75,7 +75,7 @@ The pipeline is a set of Bash scripts, one per step, plus a SLURM job file for e
 **1. Get the code and install the software**
 
 ```bash
-git clone https://github.com/<your-username>/longread-variant-benchmark.git
+git clone https://github.com/Zulekha-Faisal/longread-variant-benchmark.git
 cd longread-variant-benchmark
 for f in envs/*.yml; do conda env create -f "$f"; done
 singularity pull deepvariant_1.6.1.sif docker://google/deepvariant:1.6.1
@@ -112,6 +112,29 @@ When everything has finished, collect the numbers:
 ```bash
 bash scripts/06_benchmark/summarise_results.sh   # writes $WORK_DIR/benchmark/benchmark_summary.tsv
 ```
+
+### Resources per step
+
+The SLURM requests below are what the original run used (set in each `slurm/*.sbatch` file). Wall-clock times are given where they were recorded in the job logs of the original run; the others were not recorded. All runs were at ~20x on one HG002 sample.
+
+| Step | CPUs | Memory | Time limit | Recorded run time |
+|---|---:|---:|---:|---|
+| Download T2T reads (two BAMs, ~166 GiB) | 4 | 16 GB | 12 h | not recorded |
+| Extract reads (samtools fastq) | 12 | 16 GB | 6 h | not recorded |
+| Align to hg38 (minimap2), per platform | 12 | 64 GB | 12 h | not recorded |
+| Build Giraffe indexes (vg autoindex) | 12 | 300 GB | 24 h | not recorded |
+| Giraffe, per chunk of 1M reads (array) | 12 | 100 GB | 12 h | not recorded |
+| Giraffe, whole ONT read set to GAM | 16 | 100 GB | 24 h | not recorded |
+| DeepVariant, chr20, per platform and route | 12 | 64 GB | 12 h | about 1 h (HiFi, graph route) |
+| Sawfish, genome-wide, per route | 12 | 100 GB | 8 h | about 20 min (hg38), 14 min (graph) |
+| Sniffles2, genome-wide, per route | 12 | 32 GB | 6 h | not recorded |
+| vg pack + vg call (ONT) | 32 | 200 GB | 24 h | not recorded |
+| hifiasm (20x HiFi) | 16 | 100 GB | 24 h | not recorded |
+| dipcall | 16 | 160 GB | 8 h | not recorded |
+| hap.py, chr20 | 4 | 32 GB | 4 h | not recorded |
+| Truvari, genome-wide | 1 | 16 GB | 1 h | about 3 min |
+
+The heaviest steps are building the Giraffe indexes (memory), vg call (memory and CPUs), and hifiasm and dipcall. Plan for well over 1 TB of disk for the downloaded BAMs, FASTQs, BAMs and the assembly.
 
 **4. Or run the steps one at a time**
 
