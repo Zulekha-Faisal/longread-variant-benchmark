@@ -48,6 +48,11 @@ SAWFISH_BIN="/path/to/sawfish-v2.2.1/bin/sawfish"
 SAWFISH_EXPECTED_CN="/path/to/sawfish-v2.2.1/data/expected_cn/expected_cn.hg38.XY.bed"
 SAWFISH_CNV_EXCLUDED="/path/to/sawfish-v2.2.1/data/cnv_excluded_regions/annotation_and_common_cnv.hg38.bed.gz"
 
+# dipcall PAR BED for a male sample (hs38.PAR.bed from the dipcall package).
+# Empty = as in the reported results (no PAR file). Set it to treat chrX/chrY
+# correctly as haploid outside the pseudoautosomal regions.
+DIPCALL_PAR_BED=""
+
 # --- Sample settings ----------------------------------------------------------
 SAMPLE="HG002"
 SEED=42                         # same seed for both platforms

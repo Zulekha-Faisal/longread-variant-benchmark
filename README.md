@@ -170,6 +170,7 @@ HG002, ~20x. Small variants scored on chr20 against GIAB v4.2.1 (hap.py, PASS ca
 - **Small variants were scored on chr20 only**, to keep DeepVariant run times manageable. Genome-wide numbers may differ.
 - **Single run at about 20x coverage.** There are no replicates or confidence intervals, so small differences (for example 80.15% vs 80.48% SV F1 for the two HiFi routes) should not be read as real differences.
 - **The SV truth set shares its T2T origin with the reads.** GIAB v5.0q is a draft built from the T2T HG002 Q100 assembly, and the reads come from the same T2T project, so SV scores may be somewhat optimistic. The small-variant truth set (v4.2.1) is not affected.
+- **dipcall was run without a PAR file.** HG002 is male, but no pseudoautosomal-region BED (`-x hs38.PAR.bed`) was given, so chrX and chrY outside the PARs were treated as diploid in the assembly route. Small variants (chr20) are unaffected; some assembly SV calls on chrX/chrY may be genotyped wrongly. Set `DIPCALL_PAR_BED` in the config to run it the corrected way.
 - **The d9 graph removes rare variation.** The filtered graph keeps only nodes supported by at least 9 of the 90 haplotypes; it is the recommended graph for Giraffe, but rare alleles are absent from it.
 
 ## Notes on reproducibility
