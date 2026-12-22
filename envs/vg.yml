@@ -1,0 +1,8 @@
+# Conda environment 'vg'. Versions are the ones recorded for the original run;
+# create with: conda env create -f envs/vg.yml
+name: vg
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - vg=1.76.1

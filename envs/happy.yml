@@ -1,0 +1,11 @@
+# Conda environment 'happy'. Versions are the ones recorded for the original run;
+# create with: conda env create -f envs/happy.yml
+# hap.py 0.3.15 needs Python 2.7 and may need its own solve; the container
+# image quay.io/biocontainers/hap.py works as an alternative.
+name: happy
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - hap.py=0.3.15
+  - bcftools=1.17

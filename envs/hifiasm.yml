@@ -1,0 +1,8 @@
+# Conda environment 'hifiasm'. Versions are the ones recorded for the original run;
+# create with: conda env create -f envs/hifiasm.yml
+name: hifiasm
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - hifiasm=0.25.0

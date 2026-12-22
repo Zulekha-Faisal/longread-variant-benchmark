@@ -1,0 +1,8 @@
+# Conda environment 'sniffles'. Versions are the ones recorded for the original run;
+# create with: conda env create -f envs/sniffles.yml
+name: sniffles
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - sniffles=2.8.1
