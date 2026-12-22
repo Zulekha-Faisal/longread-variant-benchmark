@@ -1,0 +1,17 @@
+variant_type	platform	route	method	recall	precision	f1	truth_set	region
+SNP	HiFi	hg38	DeepVariant	99.82	99.94	99.88	GIAB v4.2.1	chr20
+SNP	HiFi	graph	DeepVariant	99.69	99.90	99.80	GIAB v4.2.1	chr20
+SNP	HiFi	assembly	hifiasm + dipcall	96.99	99.81	98.38	GIAB v4.2.1	chr20
+SNP	ONT	hg38	DeepVariant	99.74	99.80	99.77	GIAB v4.2.1	chr20
+SNP	ONT	graph	DeepVariant	99.77	99.72	99.75	GIAB v4.2.1	chr20
+INDEL	HiFi	hg38	DeepVariant	97.57	97.86	97.72	GIAB v4.2.1	chr20
+INDEL	HiFi	graph	DeepVariant	94.08	93.95	94.02	GIAB v4.2.1	chr20
+INDEL	HiFi	assembly	hifiasm + dipcall	92.85	91.52	92.18	GIAB v4.2.1	chr20
+INDEL	ONT	hg38	DeepVariant	78.28	88.08	82.89	GIAB v4.2.1	chr20
+INDEL	ONT	graph	DeepVariant	76.09	81.15	78.54	GIAB v4.2.1	chr20
+SV	HiFi	hg38	Sawfish	72.46	89.66	80.15	GIAB v5.0q	genome-wide
+SV	HiFi	graph	Sawfish	72.01	91.21	80.48	GIAB v5.0q	genome-wide
+SV	HiFi	assembly	hifiasm + dipcall	78.39	98.64	87.35	GIAB v5.0q	genome-wide
+SV	ONT	hg38	Sniffles2	70.86	90.89	79.63	GIAB v5.0q	genome-wide
+SV	ONT	graph	Sniffles2	65.66	78.02	71.31	GIAB v5.0q	genome-wide
+SV	ONT	graph (native GAM)	vg call	57.58	64.92	61.03	GIAB v5.0q	genome-wide
